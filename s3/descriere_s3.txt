@@ -1,0 +1,43 @@
+Scenariul s3 - Banda gresita si sageata care se stinge
+
+Vehiculul propriu (ego) se apropie de o intersectie semaforizata pe banda din mijloc,
+fara sa semnalizeze. Apoi trece pe banda din dreapta si semnalizeaza dreapta. Semaforul
+principal este rosu pe tot scenariul. Sageata verde intermitenta se stinge chiar inainte
+ca ego sa ajunga la linia de oprire, deci ego trebuie sa opreasca. Cand sageata se
+reaprinde, ego porneste si intra in intersectie. Sageata se stinge din nou in timp ce
+ego este deja in intersectie: virajul se poate termina, pentru ca ego a intrat legal.
+Nu vin vehicule din stanga, iar trecerea de pietoni este libera.
+
+Decizia asteptata (right-turn-maneuver): da = allowed, nu = prohibited
+
+cadrele 1-5: - nu -
+    apropiere (150 m -> 90 m) pe banda din mijloc (middle_lane),
+    marcaj pe banda: sageata inainte, fara semnalizare
+    semafor rosu, sageata verde intermitenta
+cadrele 6-10: - da -
+    ego este pe banda din dreapta si semnalizeaza dreapta (75 m -> 15 m)
+    sageata verde intermitenta
+cadrul 11: - nu -
+    sageata se stinge cand ego este la 5 m de intersectie -> trebuie sa opreasca
+cadrele 12-21: - nu -
+    oprit la linia de oprire, semafor rosu, sageata stinsa
+cadrul 22: - da -
+    sageata se reaprinde
+cadrul 23: - da -
+    ego porneste
+cadrele 24-29: - da -
+    ego vireaza, in intersectie, sageata verde intermitenta
+cadrele 30-35: - da -
+    sageata se stinge, dar ego este deja in intersectie -> termina virajul
+
+Obiecte folosite in fiecare cadru:
+    ego   - vehiculul propriu (has_lane: middle_lane|right_lane, blink: right sau lipsa,
+            has_state, speed)
+    elem1 - semaforul principal (has_color: red)
+    elem2 - lampa suplimentara cu sageata dreapta (has_state: flashing_green|off)
+    elem3 - intersectia (is_driven true, rel_pos front|inside, rel_dist in metri)
+    elem4 - marcaj pe banda (straight_lane_marking pe banda din mijloc,
+            right_turn_lane_marking pe banda din dreapta)
+    elem5 - trecerea de pietoni de pe drumul tinta (pedestrians: none)
+
+Rulare: in headers.clp seteaza ?*perceptsDir* = "./s3/" si ?*totalNrRules* = 3800

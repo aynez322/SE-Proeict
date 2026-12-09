@@ -1,0 +1,40 @@
+Scenariul s1 - Viraj la dreapta pe sageata verde intermitenta (drum liber dupa cedare)
+
+Vehiculul propriu (ego) circula pe banda din dreapta, semnalizeaza dreapta si se apropie
+de o intersectie semaforizata. Semaforul principal este rosu pe tot scenariul. Lampa
+suplimentara cu sageata spre dreapta se aprinde (verde intermitent) la t16. Ego trebuie
+sa cedeze trecerea vehiculelor din stanga care au verde, apoi vireaza. Trecerea de
+pietoni de pe drumul in care se vireaza este libera.
+
+Decizia asteptata (right-turn-maneuver): da = allowed, nu = prohibited
+
+cadrele 1-10: - nu -
+    apropiere de intersectie (150 m -> 15 m), viteza scade
+    semafor rosu, sageata stinsa
+cadrele 11-15: - nu -
+    oprit la linia de oprire
+    semafor rosu, sageata stinsa
+cadrele 16-19: - nu -
+    sageata verde intermitenta aprinsa
+    vehicul din stanga se apropie (55 m -> 10 m) -> cedeaza trecerea
+cadrul 20: - nu -
+    vehiculul din stanga trece prin fata
+cadrele 21-24: - nu -
+    primul vehicul se indeparteaza spre dreapta
+    al doilea vehicul vine din stanga (45 m -> 8 m) -> cedeaza trecerea
+cadrul 25: - nu -
+    al doilea vehicul trece prin fata
+cadrele 26-27: - da -
+    nu mai vine nimeni din stanga, trecerea de pietoni libera
+    sageata verde intermitenta -> porneste
+cadrele 28-35: - da -
+    ego vireaza la dreapta, in intersectie, apoi iese din ea
+
+Obiecte folosite in fiecare cadru:
+    ego   - vehiculul propriu (has_lane, blink, has_state, speed)
+    elem1 - semaforul principal (has_color: red|yellow|green)
+    elem2 - lampa suplimentara cu sageata dreapta (has_state: flashing_green|off)
+    elem3 - intersectia (is_driven true, rel_pos front|inside, rel_dist in metri)
+    elem4 - marcaj pe banda: sageata spre dreapta
+    elem5 - trecerea de pietoni de pe drumul tinta (pedestrians: none)
+    elem6, elem7 - alte vehicule (rel_pos left|front|right_front, rel_dist, direction, speed)

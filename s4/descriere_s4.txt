@@ -1,0 +1,43 @@
+Scenariul s4 - Scenariu de test nou: intersectie semaforizata FARA lampa cu sageata
+
+Scenariu folosit pentru testarea regulilor pe o situatie noua, diferita de s1-s3.
+Vehiculul propriu (ego) circula pe banda din dreapta, semnalizeaza dreapta si se apropie
+de o intersectie cu semafor, dar fara lampa suplimentara cu sageata (nu exista obiectul
+elem2). La rosu trebuie sa astepte. Cand semaforul devine verde, pietonii de pe drumul in
+care se vireaza au si ei verde, deci ego trebuie sa le acorde prioritate. Dupa ce intra in
+intersectie, semaforul trece pe galben si apoi pe rosu: ego termina virajul.
+Nu vin vehicule din stanga.
+
+Decizia asteptata (right-turn-maneuver): da = allowed, nu = prohibited
+
+cadrele 1-8: - nu -
+    apropiere de intersectie (120 m -> 15 m), semafor rosu, fara lampa cu sageata
+cadrele 9-15: - nu -
+    oprit la linia de oprire, semafor rosu
+cadrul 16: - nu -
+    semaforul devine verde, dar un pieton se angajeaza pe trecere
+cadrele 17-22: - nu -
+    pietonul traverseaza, ego asteapta
+cadrul 23: - da -
+    trecerea s-a eliberat
+cadrul 24: - da -
+    ego porneste
+cadrele 25-29: - da -
+    ego vireaza, in intersectie, semafor verde
+cadrele 30-31: - da -
+    semaforul devine galben, dar ego este deja in intersectie
+cadrele 32-35: - da -
+    semaforul devine rosu, ego termina virajul
+
+Reguli verificate: rosu_fara_lampa_sageata (t1-t15), pietoni_pe_trecere (t16-t22),
+iar virajul ramane permis la galben/rosu cand vehiculul este deja in intersectie.
+
+Obiecte folosite in fiecare cadru:
+    ego   - vehiculul propriu (has_lane, blink, has_state, speed)
+    elem1 - semaforul principal (has_color: red|green|yellow)
+    elem3 - intersectia (is_driven true, rel_pos front|inside, rel_dist in metri)
+    elem4 - marcaj pe banda: sageata spre dreapta
+    elem5 - trecerea de pietoni de pe drumul tinta (pedestrians: none|engaged|crossing)
+    (elem2, lampa cu sageata, lipseste in acest scenariu)
+
+Rulare: in headers.clp seteaza ?*perceptsDir* = "./s4/" si ?*totalNrRules* = 3195

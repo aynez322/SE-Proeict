@@ -1,0 +1,39 @@
+Scenariul s2 - Viraj la dreapta pe sageata verde intermitenta, cu pietoni pe trecere
+
+Vehiculul propriu (ego) circula pe banda din dreapta, semnalizeaza dreapta si se apropie
+de o intersectie semaforizata. Semaforul principal este rosu pe tot scenariul, iar sageata
+verde intermitenta spre dreapta este aprinsa de la inceput. Nu vin vehicule din stanga.
+Pe trecerea de pietoni de pe drumul in care se vireaza se angajeaza mai intai un pieton,
+apoi, dupa ce ego a pornit, inca unul. Ego trebuie sa le acorde prioritate de fiecare data.
+
+Decizia asteptata (right-turn-maneuver): da = allowed, nu = prohibited
+
+cadrele 1-8: - da -
+    apropiere de intersectie (120 m -> 15 m), viteza scade
+    semafor rosu, sageata verde intermitenta, trecerea de pietoni libera
+cadrele 9-10: - nu -
+    un pieton se angajeaza pe trecere (pedestrians: engaged)
+    ego incetineste si opreste la linia de oprire
+cadrele 11-20: - nu -
+    pietonul traverseaza (pedestrians: crossing), ego asteapta
+cadrele 21-22: - da -
+    trecerea s-a eliberat, ego porneste (turning)
+cadrul 23: - nu -
+    un al doilea pieton se angajeaza pe trecere, ego opreste din nou
+cadrele 24-28: - nu -
+    al doilea pieton traverseaza, ego asteapta
+cadrul 29: - da -
+    trecerea libera, ego porneste din nou
+cadrele 30-35: - da -
+    ego vireaza la dreapta, in intersectie
+
+Obiecte folosite in fiecare cadru:
+    ego   - vehiculul propriu (has_lane, blink, has_state, speed)
+    elem1 - semaforul principal (has_color: red)
+    elem2 - lampa suplimentara cu sageata dreapta (has_state: flashing_green)
+    elem3 - intersectia (is_driven true, rel_pos front|inside, rel_dist in metri)
+    elem4 - marcaj pe banda: sageata spre dreapta
+    elem5 - trecerea de pietoni de pe drumul tinta
+            (pedestrians: none | engaged = pieton care intra pe trecere | crossing = pieton care traverseaza)
+
+Rulare: in headers.clp seteaza ?*perceptsDir* = "./s2/" si ?*totalNrRules* = 3815
