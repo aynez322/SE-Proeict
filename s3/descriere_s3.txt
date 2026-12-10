@@ -40,4 +40,3 @@ Obiecte folosite in fiecare cadru:
             right_turn_lane_marking pe banda din dreapta)
     elem5 - trecerea de pietoni de pe drumul tinta (pedestrians: none)
 
-Rulare: in headers.clp seteaza ?*perceptsDir* = "./s3/" si ?*totalNrRules* = 3800

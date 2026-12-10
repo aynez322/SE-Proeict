@@ -39,5 +39,3 @@ Obiecte folosite in fiecare cadru:
     elem4 - marcaj pe banda: sageata spre dreapta
     elem5 - trecerea de pietoni de pe drumul tinta (pedestrians: none|engaged|crossing)
     (elem2, lampa cu sageata, lipseste in acest scenariu)
-
-Rulare: in headers.clp seteaza ?*perceptsDir* = "./s4/" si ?*totalNrRules* = 3195

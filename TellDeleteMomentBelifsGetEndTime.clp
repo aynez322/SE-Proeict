@@ -10,12 +10,15 @@
 ;
 (defrule AGENT::tell
     (declare (salience -50))
-    (timp (valoare ?)) ;make sure it fires each cycle
+    (timp (valoare ?t)) ;make sure it fires each cycle
     (ASK ?bprop)
     ; ?fcvd <- (ag_bel (bel_type moment) (bel_timeslice 0) (bel_pname ?bprop) (bel_pval ?bval))
     ?fcvd <- (ag_bel (bel_type moment) (bel_pname ?bprop) (bel_pval ?bval))
 =>
-    (printout t "         AGENT " ?bprop " " ?bval crlf)
+    ; o linie pe cadru: <scenariu> t<cadru>: <decizie>, ex. "s1 t5: prohibited"
+    ; scenariul se ia din ?*perceptsDir* ("./s1/" -> "s1")
+    (bind ?scen (sub-string 3 (- (str-length ?*perceptsDir*) 1) ?*perceptsDir*))
+    (printout t ?scen " t" ?t ": " ?bval crlf)
     (retract ?fcvd)
 )
 

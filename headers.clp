@@ -29,6 +29,7 @@
  (import MAIN deftemplate tic)
  (export deftemplate timp)
  (export deftemplate ag_percept)
+ (export defglobal perceptsDir) ; folosit de AGENT pentru numele scenariului
 )
 
 
@@ -56,12 +57,13 @@
     ;CLIPS 6.4 (import MAIN deftemplate initial-fact)
     (import PERCEPT-MANAGER deftemplate timp)
     (import PERCEPT-MANAGER deftemplate ag_percept)
+    (import PERCEPT-MANAGER defglobal perceptsDir)
 )
 
 (defglobal ?*ag-in-debug* = FALSE)
 ; (defglobal ?*ag-in-debug* = TRUE)
-; (defglobal ?*ag-percepts-in-debug* = FALSE)
-(defglobal ?*ag-percepts-in-debug* = TRUE)
+(defglobal ?*ag-percepts-in-debug* = FALSE)
+; (defglobal ?*ag-percepts-in-debug* = TRUE)
 
 ; (defglobal ?*ag-measure-time* = TRUE)  ; activeaza pentru masuratori
 (defglobal ?*ag-measure-time* = FALSE)

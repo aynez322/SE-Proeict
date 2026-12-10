@@ -1,8 +1,3 @@
-;;----------------------------------
-;;
-;;  Validarea virajului la dreapta intr-o intersectie semaforizata
-;;  (inclusiv pe sageata verde intermitenta din lampa suplimentara)
-;;
 ;;  Principiu: la inceputul fiecarui ciclu manevra este presupusa permisa
 ;;  (regula initCycle-right-turn). Fiecare regula de mai jos descrie o situatie
 ;;  in care virajul NU este permis; toate conditiile sunt in LHS.

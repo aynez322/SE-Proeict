@@ -27,7 +27,7 @@
 =>
     (if (eq ?*sim-in-debug* TRUE) then (printout t "<D>PERCEPT-MANAGER: advance-time-percepts (+ stergere tic)" crlf))
     (bind ?nt (+ 1 ?t))
-    (printout t "   PERCEPT-MANAGER: timp = " ?nt crlf)
+    (if (eq ?*sim-in-debug* TRUE) then (printout t "   PERCEPT-MANAGER: timp = " ?nt crlf))
     (retract ?tp)
     (assert (timp (valoare ?nt)))
     (retract ?tc) ; pentru a nu intra in bucla infinita

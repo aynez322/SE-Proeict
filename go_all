@@ -1,8 +1,3 @@
-; Ruleaza toate scenariile (s1, s2, s3 si scenariul de test s4), unul dupa altul.
-; Pentru fiecare scenariu: incarca proiectul, apoi seteaza folderul cu cadre si
-; numarul maxim de reguli DUPA (reset), ca sa nu fie readuse la valorile din headers.clp.
-; Variabilele sunt definite in module diferite, de aceea se schimba modulul curent inainte de bind.
-
 (clear)
 (printout t crlf "=============== SCENARIUL s1 ===============" crlf)
 (load "headers.clp")
